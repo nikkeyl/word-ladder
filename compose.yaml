@@ -1,3 +1,4 @@
+# Local API builds only. Production runs a verified GHCR image on Contabo.
 name: word-ladder
 services:
   game:
