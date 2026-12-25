@@ -112,9 +112,9 @@ jobs:
         env:
           DIGEST: ${{ needs.build.outputs.digest }}
           SSH_KEY: ${{ secrets.CONTABO_SSH_PRIVATE_KEY }}
-          KNOWN_HOSTS: ${{ secrets.CONTABO_SSH_KNOWN_HOSTS }}
-          HOST: ${{ secrets.CONTABO_SSH_HOST }}
-          USERNAME: ${{ secrets.CONTABO_SSH_USERNAME }}
+          KNOWN_HOSTS: ${{ vars.CONTABO_SSH_KNOWN_HOSTS }}
+          HOST: ${{ vars.CONTABO_SSH_HOST }}
+          USERNAME: ${{ vars.CONTABO_SSH_USERNAME }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
