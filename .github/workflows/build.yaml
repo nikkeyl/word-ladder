@@ -43,8 +43,16 @@ jobs:
             -e ALLOWED_ORIGINS=https://nikkeyl.github.io \
             -p 127.0.0.1:3003:8787 "$IMAGE:$GITHUB_SHA"
           url=http://127.0.0.1:3003
-          curl -fsS --retry 12 --retry-connrefused --retry-delay 1 "$url/health" |
-            jq -e '.ok == true'
+          for attempt in {1..15}; do
+            if curl -fs --max-time 2 "$url/health" | jq -e '.ok == true'; then
+              break
+            fi
+            if (( attempt == 15 )); then
+              docker logs game-test
+              exit 1
+            fi
+            sleep 1
+          done
           curl -fsS "$url/games/$(cat /proc/sys/kernel/random/uuid)" \
             -H 'Origin: https://nikkeyl.github.io' -H 'Content-Type: application/json' \
             -d '{"action":"create","name":"CI","token":"29556be4-0252-45d1-ac50-653d02be6ccd","config":{"start":"cat","goal":"dog","language":"en","script":""}}' |
