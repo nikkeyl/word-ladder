@@ -1,7 +1,5 @@
 # Word Ladder
 
-![AI](https://img.shields.io/badge/AI-red)
-
 A word puzzle in English, Russian, and Japanese. Turn one word into another
 by changing one character at a time. This project was made with AI.
 
